@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalScope — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="scope" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>SignalScope <em>Token Launch Radar</em></h1>
+      <p id="sub" class="sub">Loading the board…</p>
+    </div>
+  </div>
+  <div id="stats" class="stats"></div>
+</header>
+
+<section class="model" id="modelBox">
+  <h2>How the implied value is earned</h2>
+  <p>Every pre-token protocol is priced from the snapshot's own figures, never from its name.
+  Traded protocols reveal what the market pays per TVL dollar in their category (the median
+  market-cap / TVL ratio, clamped). A pre-token protocol's base value is its TVL times its own
+  category's peer multiple, then adjusted by 7-day TVL momentum (clamped, dampened), by
+  maturity on a log age scale, and by chain reach. Protocols whose token already trades are
+  never ranked — they sit in the live strip with the market's own value.</p>
+  <p class="formula" id="formula"></p>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label>Min TVL <select id="minTvl">
+    <option value="0">Any TVL</option><option value="10000000">$10M+</option>
+    <option value="50000000">$50M+</option><option value="250000000">$250M+</option>
+    <option value="1000000000">$1B+</option></select></label>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <span id="count" class="count"></span>
+</section>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th data-k="rank">Rank</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+      <th data-k="chains">Chains</th><th data-k="tvl_usd" class="num">TVL</th>
+      <th data-k="change_7d" class="num">7d %</th><th data-k="age_days" class="num">Age</th>
+      <th data-k="peer_multiple" class="num">Peer x</th><th data-k="implied_value_usd" class="num">Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <section id="detail" class="detail" hidden></section>
+  <section class="live">
+    <h2>Already trading — set aside, never ranked</h2>
+    <p class="sub">These protocols already have a token; the board shows the market's own market cap, not a model claim.</p>
+    <div id="liveRows" class="liveGrid"></div>
+  </section>
+</main>
+<footer>SignalScope reads one sealed snapshot and renders fully offline. Implied value is this radar's own claim about what a launch could be worth if the record held — not a prediction that a token will launch.</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
